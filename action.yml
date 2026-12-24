@@ -27,9 +27,17 @@ runs:
         BASELINE: ${{ inputs.baseline }}
       run: |
         code=0
-        evalgate run "$SUITE" --baseline "$BASELINE" --report evalgate-report.md || code=$?
+        evalgate run "$SUITE" --baseline "$BASELINE" --report evalgate-report.md \
+          --html evalgate-report.html || code=$?
         if [ -f evalgate-report.md ]; then cat evalgate-report.md >> "$GITHUB_STEP_SUMMARY"; fi
         echo "code=$code" >> "$GITHUB_OUTPUT"
+    - name: Save the full report
+      if: hashFiles('evalgate-report.html') != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: evalgate-report
+        path: evalgate-report.html
+        overwrite: true
     - name: Comment on the pull request
       if: inputs.comment == 'true' && github.event_name == 'pull_request'
       continue-on-error: true # pull requests from forks get a read-only token
