@@ -11,7 +11,8 @@ python benchmarks/gate_benchmark.py      # rewrites results/gate_benchmark.json
 python benchmarks/export_site.py         # rewrites site/data.js
 ```
 
-The demo page is the static folder `site/`. It is not deployed yet.
+The demo page is the static folder `site/`, served at https://evalgate.your-people.workers.dev.
+Deploy it with `npx wrangler@4.177.0 deploy`. Ask the owner first.
 
 ## Rules
 

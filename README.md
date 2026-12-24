@@ -6,6 +6,8 @@ A prompt edit can fix one answer and quietly break ten others. EvalGate runs you
 against the new version, compares the scores with a saved baseline, posts a report, and fails the
 build only when the drop is real and not random noise.
 
+**Live demo:** https://evalgate.your-people.workers.dev (pick a bug and see if the gate blocks it)
+
 ## Result
 
 I planted 10 bugs in a demo bot that is slightly random on purpose, then ran the gate 20 more times
