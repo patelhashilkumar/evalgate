@@ -7,3 +7,6 @@ dist/
 .env
 .evalgate/latest.json
 report.md
+# private planning notes: they name my other apps and databases
+PLAN.md
+.superpowers/
