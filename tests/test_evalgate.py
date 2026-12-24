@@ -1,5 +1,8 @@
 import http.server
 import json
+import os
+import subprocess
+import sys
 import threading
 
 import pytest
@@ -194,5 +197,25 @@ def test_cli_exit_codes(tmp_path, monkeypatch, capsys):
     assert cli.main(["run", "s.yaml", "--baseline", "base.json"]) == 0
     monkeypatch.setenv("REPLY", "bad")
     assert cli.main(["run", "s.yaml", "--baseline", "base.json", "--report", "r.md"]) == 1
-    assert "blocked" in (tmp_path / "r.md").read_text()
+    assert "blocked" in (tmp_path / "r.md").read_text(encoding="utf-8")
     assert cli.main(["run", "missing.yaml"]) == 2
+
+
+def test_output_survives_a_windows_code_page(tmp_path):
+    """Windows gives piped output an old code page that has no tick mark or Hindi letters."""
+    (tmp_path / "hindi_app.py").write_text("def f(x): return 'नमस्ते'\n", encoding="utf-8")
+    (tmp_path / "s.yaml").write_text(
+        "name: s\ntarget: {python: 'hindi_app:f'}\n"
+        "cases:\n  - {id: a, input: x, checks: [{type: contains, value: नमस्ते}]}\n",
+        encoding="utf-8",
+    )
+    env = os.environ | {"PYTHONIOENCODING": "cp1252"}
+
+    def run(*args):
+        command = [sys.executable, "-m", "evalgate.cli", "run", "s.yaml", *args]
+        return subprocess.run(command, cwd=tmp_path, env=env, capture_output=True)
+
+    assert run("--out", "base.json").returncode == 0
+    result = run("--baseline", "base.json")
+    assert result.returncode == 0, result.stderr
+    assert "✅" in result.stdout.decode("utf-8")
