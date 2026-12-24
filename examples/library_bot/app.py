@@ -35,7 +35,7 @@ def words(text: str) -> set[str]:
 
 
 def answer(question: str) -> str:
-    bug = os.environ.get("LIBRARY_BOT_BUG", "")
+    bug = os.environ.get("LIBRARY_BOT_BUG", "cut_short")
     q = words(question)
     ranked = sorted(DOCS, key=lambda k: -len(q & (words(DOCS[k]) | words(k))))
     best = ranked[1] if bug == "wrong_document" else ranked[0]
