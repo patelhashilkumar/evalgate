@@ -8,6 +8,7 @@ ruff check .
 ruff format --check .
 pytest
 python benchmarks/gate_benchmark.py      # rewrites results/gate_benchmark.json
+python benchmarks/false_alarms.py        # rewrites results/false_alarms.json (minutes)
 python benchmarks/export_site.py         # rewrites site/data.js
 ```
 

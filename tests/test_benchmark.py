@@ -22,3 +22,10 @@ def test_benchmark_saves_the_numbers_the_readme_quotes(tmp_path, monkeypatch):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"**{fresh['bugs_blocked']} of {fresh['bugs_planted']}**" in readme
     assert f"**{fresh['false_alarms']} of {fresh['unchanged_runs']}**" in readme
+
+
+def test_false_alarm_rate_is_quoted_honestly():
+    data = json.loads((ROOT / "results/false_alarms.json").read_text(encoding="utf-8"))
+    claim = f"{data['false_alarms']} of {data['unchanged_runs']:,}"
+    for page in ("README.md", "site/index.html"):
+        assert claim in (ROOT / page).read_text(encoding="utf-8"), page

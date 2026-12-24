@@ -16,15 +16,28 @@ on unchanged code.
 | Measure | Result |
 | --- | --- |
 | Planted bugs blocked | **9 of 10** |
-| False alarms on unchanged code | **0 of 20** |
+| False alarms on unchanged code, short test | **0 of 20** |
+| False alarms on unchanged code, long test | **26 of 10,000** (0.26%) |
 
 Repeat it yourself: `python benchmarks/gate_benchmark.py`, which saves the numbers to
 `results/gate_benchmark.json`. The bot is small, offline and invented,
 so this shows that the gate logic works. It does not predict results on your app.
 
+**Why there are two false-alarm rows:** 20 runs are too few to see a rare mistake. This repo's own
+first CI run was blocked although the bot had not changed. The long test
+(`python benchmarks/false_alarms.py`) shows why: 25 of the 26 false alarms came from the one
+`critical` case, which is asked only 3 times and fails if 2 answers are unlucky.
+
 **The bug it missed:** the app crashed on long questions. Only 2 of 30 cases were long, so the score
 fell 6.3% but the evidence was too thin to rule out noise. Marking one of those cases `critical`, or
 adding more long questions, catches it.
+
+## What a blocked change looks like
+
+[![EvalGate's report on a pull request that cuts answers short](docs/blocked-pull-request.png)](https://github.com/patelhashilkumar/evalgate/pull/1)
+
+In [this demo pull request](https://github.com/patelhashilkumar/evalgate/pull/1) all the unit tests
+pass. Only EvalGate notices that the answers got worse.
 
 ## Try it
 
@@ -108,6 +121,7 @@ The judge uses Gemini's OpenAI-compatible endpoint; set `EVALGATE_JUDGE_URL` for
 
 - `timeout_s` applies to HTTP apps only. A Python function that hangs will hang the run.
 - `refuses` looks for common English phrases. Use `regex` or `judge` for other languages.
+- A failing check stops a merge only if your GitHub branch rules require it.
 - With few cases, small problems look like noise. Use at least 30, and mark the vital ones critical.
 - Python targets run your code directly, so only run suites you trust.
 
