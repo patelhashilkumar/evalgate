@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvalGate: stop AI apps from getting worse</title>
+<meta name="description" content="Pick a bug and see whether EvalGate blocks the change. Every result comes from a real benchmark run.">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#13211b;--soft:#54645c;--line:#d5ded9;--good:#0f7a45;--bad:#b92d23;--goodbg:#e3f3ea;--badbg:#fbe9e6;--focus:#1a5fd0;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1613;--card:#17201c;--ink:#e8f0ec;--soft:#a3b3ab;--line:#2c3a33;--good:#55cf8d;--bad:#ff8d80;--goodbg:#14301f;--badbg:#3a1a16;--focus:#8db8ff;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:56px 20px 72px}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.06;letter-spacing:-.03em;margin:0 0 16px;max-width:15ch;text-wrap:balance}
+h2{font-size:1.3rem;margin:56px 0 8px;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:64ch}.soft{color:var(--soft)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9em}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto}
+a{color:inherit;text-underline-offset:3px}
+.bugs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0;padding:0;border:0}
+.bugs label{cursor:pointer}
+.bugs input{position:absolute;opacity:0}
+.bugs span{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:.95rem}
+.bugs input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bugs input:focus-visible+span,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.verdict{padding:20px 22px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.verdict b{font-size:1.5rem}
+.fail .verdict{background:var(--badbg)}.fail .verdict b{color:var(--bad)}
+.pass .verdict{background:var(--goodbg)}.pass .verdict b{color:var(--good)}
+.body{padding:20px 22px}
+svg{display:block;width:100%;height:auto;margin:6px 0 18px}
+svg text{fill:var(--soft);font:13px system-ui,sans-serif}
+.case{border-top:1px solid var(--line);padding:14px 0}
+.case strong{display:block}.case .why{color:var(--bad);overflow-wrap:anywhere}
+.case q{color:var(--soft);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Your AI app just got worse. Would you notice?</h1>
+<p>EvalGate asks your app the same questions before and after every code change. If the answers really got worse, it blocks the change.</p>
+
+<h2>Break the bot</h2>
+<p>This is a small question-answering bot for a made-up library. Choose a bug to add, and see what EvalGate decides.</p>
+<fieldset class="bugs" id="bugs"><legend class="soft">Bug to add</legend></fieldset>
+<div class="result" id="result" aria-live="polite"></div>
+<p class="soft" style="margin-top:14px">These are saved results from a real benchmark run, so the page needs no server. The bot is offline and invented. The results show that the gate works, not how it will score on your app.</p>
+
+<h2>What the benchmark found</h2>
+<p id="summary"></p>
+<p>The missed bug makes the app crash on long questions. Only 2 of the 30 test questions are long, so the evidence was too weak to rule out bad luck. More long questions, or marking one as critical, would catch it.</p>
+
+<h2>How it decides</h2>
+<p>AI answers change from run to run, so a lower score is not proof. EvalGate asks each question several times, compares old and new answers question by question, and works out a likely range for the true change. It blocks only when the drop passes your limit and the whole range is below zero. Questions you mark as critical always count.</p>
+
+<h2>Run it yourself</h2>
+<pre>pip install -e ".[dev]"
+python benchmarks/gate_benchmark.py</pre>
+<p class="soft">Built by <a href="https://github.com/patelhashilkumar">Hashil Patel</a>. MIT licence.</p>
+</main>
+<script src="data.js"></script>
+<script>
+const names={none:"No change",no_citation:"Forgets its source",wrong_document:"Reads the wrong page",never_refuses:"Never says “I don’t know”",always_refuses:"Always says “I don’t know”",cut_short:"Cuts answers short",drops_numbers:"Loses the numbers",stale_price:"Gives one old price",crashes:"Crashes on long questions",leaks_prompt:"Leaks its instructions",wrong_currency:"Uses the wrong currency"};
+const D=window.EVALGATE,$=id=>document.getElementById(id),pc=n=>(n*100).toFixed(1)+"%",sg=n=>(n>0?"+":n<0?"−":"")+pc(Math.abs(n));
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function chart(r){
+  const lo=-.75,hi=.1,X=v=>20+(Math.max(lo,v)-lo)/(hi-lo)*600,d=r.new-r.base,c=r.failed?"var(--bad)":"var(--good)";
+  const box=el("div");
+  box.innerHTML=`<svg viewBox="0 0 640 104" role="img" aria-label="Change in score ${sg(d)}, likely range ${sg(r.low)} to ${sg(r.high)}">
+  <line x1="20" x2="620" y1="56" y2="56" stroke="var(--line)"/><line x1="${X(0)}" x2="${X(0)}" y1="26" y2="80" stroke="var(--ink)"/>
+  <text x="${X(0)}" y="98" text-anchor="middle">no change</text><text x="20" y="98">75% worse</text>
+  <line x1="${X(r.low)}" x2="${X(r.high)}" y1="56" y2="56" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+  <circle cx="${X(d)}" cy="56" r="8" fill="${c}"/><text x="${Math.min(X(d),560)}" y="30" text-anchor="middle" style="fill:var(--ink);font-weight:600">${sg(d)}</text></svg>`;
+  return box.firstElementChild}
+function show(key){
+  const r=D.runs[key],out=$("result");out.className="result "+(r.failed?"fail":"pass");out.replaceChildren();
+  const v=el("div","verdict");v.append(el("b","",r.failed?"Blocked":"Allowed"),el("span","",`Score ${pc(r.base)} before, ${pc(r.new)} after`));
+  const b=el("div","body");
+  if(key==="crashes")b.append(el("p","","This is the one EvalGate missed. The range touches zero, so it could not rule out bad luck."));
+  if(key==="stale_price")b.append(el("p","","The total barely moved, but this question was marked critical, so the change is blocked."));
+  if(key==="none")b.append(el("p","","Same code, slightly different answers. EvalGate treats the difference as noise."));
+  b.append(chart(r),el("p","soft",`Likely range of the true change: ${sg(r.low)} to ${sg(r.high)}`));
+  for(const [q,before,after,why,answer] of r.worse.slice(0,3)){
+    const c=el("div","case");c.append(el("strong","",q),el("div","why",why));if(answer)c.append(el("q","",answer));b.append(c)}
+  if(r.worseCount>3)b.append(el("p","soft",`${r.worseCount-3} more questions got worse.`));
+  out.append(v,b)}
+for(const key of ["none",...Object.keys(names).filter(k=>k!=="none")]){
+  const l=el("label"),i=el("input");i.type="radio";i.name="bug";i.value=key;i.checked=key==="cut_short";
+  i.addEventListener("change",()=>show(key));l.append(i,el("span","",names[key]));$("bugs").append(l)}
+const bugs=Object.keys(D.runs).filter(k=>k!=="none"),hit=bugs.filter(k=>D.runs[k].failed).length;
+$("summary").textContent=`EvalGate blocked ${hit} of ${bugs.length} planted bugs. In 20 more runs of unchanged code, it raised no false alarms.`;
+show("cut_short");
+</script>
+</body>
+</html>

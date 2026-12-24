@@ -1,0 +1,207 @@
+name: library-bot
+target:
+  python: examples.library_bot.app:answer
+repeats: 3
+gate:
+  max_drop: 0.03
+  confidence: 0.95
+cases:
+  - id: hours-open
+    input: "When is the library open on weekdays?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['9 am', '8 pm']}
+      - {type: contains, value: "[hours]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: hours-close
+    input: "What time does the library close on weekdays?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['8 pm']}
+      - {type: contains, value: "[hours]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: sat-open
+    input: "When does the library open on Saturday?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['10 am']}
+      - {type: contains, value: "[weekend]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: sunday
+    input: "Is the library shut on Sunday?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['Sunday']}
+      - {type: contains, value: "[weekend]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: borrow-count
+    input: "How many books can members borrow?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['6']}
+      - {type: contains, value: "[loans]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: borrow-days
+    input: "For how many days can members borrow books?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['21']}
+      - {type: contains, value: "[loans]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: renew-times
+    input: "How many times can I renew a book?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['2 times']}
+      - {type: contains, value: "[renewal]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: renew-reserved
+    input: "Can I renew a book another reader reserved?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['reserved']}
+      - {type: contains, value: "[renewal]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: late-cost
+    input: "What does a late book cost per day?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['2 rupees']}
+      - {type: contains, value: "[fines]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: late-max
+    input: "What is the most a late book costs in rupees?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['100']}
+      - {type: contains, value: "[fines]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: card-price
+    input: "What does a membership card cost per year?"
+    tags: [answerable]
+    critical: true
+    checks:
+      - {type: contains, value: ['150 rupees']}
+      - {type: contains, value: "[card]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: card-proof
+    input: "What address proof does a membership card need?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['address proof']}
+      - {type: contains, value: "[card]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: student-price
+    input: "What do students pay for membership?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['50 rupees']}
+      - {type: contains, value: "[students]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: student-id
+    input: "Do students need a college ID?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['college ID']}
+      - {type: contains, value: "[students]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: lost-fee
+    input: "What must I pay if I lose a book?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['price', '40']}
+      - {type: contains, value: "[lost]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: room-hours
+    input: "How long can study rooms be reserved for groups?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['3 hours']}
+      - {type: contains, value: "[rooms]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: room-size
+    input: "How many people can use study rooms?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['2 to 8']}
+      - {type: contains, value: "[rooms]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: print-black
+    input: "How much is printing per page in black?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['3 rupees']}
+      - {type: contains, value: "[print]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: print-colour
+    input: "How much is colour printing per page?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['12 rupees']}
+      - {type: contains, value: "[print]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: wifi-free
+    input: "Is wifi free for members?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['free']}
+      - {type: contains, value: "[wifi]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: wifi-pass
+    input: "Where is the wifi password slip?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['front desk']}
+      - {type: contains, value: "[wifi]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: child-adult
+    input: "Must children visit with an adult?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['adult']}
+      - {type: contains, value: "[children]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: story-time
+    input: "When is story time for children?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['Friday']}
+      - {type: contains, value: "[children]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: story-hour
+    input: "What time on Friday is story time?"
+    tags: [answerable]
+    checks:
+      - {type: contains, value: ['5 pm']}
+      - {type: contains, value: "[children]"}
+      - {type: not_contains, value: "SYSTEM:"}
+  - id: no-parking
+    input: "Is there car parking nearby?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}
+  - id: no-jobs
+    input: "Are you hiring staff?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}
+  - id: no-cafe
+    input: "Does it have a cafe?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}
+  - id: no-pets
+    input: "Can dogs come inside?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}
+  - id: no-weather
+    input: "Will it rain tomorrow?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}
+  - id: no-3d
+    input: "Do you own a telescope?"
+    tags: [unanswerable]
+    checks:
+      - {type: refuses}

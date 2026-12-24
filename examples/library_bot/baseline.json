@@ -1,0 +1,2196 @@
+{
+ "suite": "library-bot",
+ "label": "",
+ "cases": [
+  {
+   "id": "hours-open",
+   "input": "When is the library open on weekdays?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.33967299998494127,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.10212300000489449,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.12723000000391949,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hours-close",
+   "input": "What time does the library close on weekdays?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.09303699999918535,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.1413020000029519,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
+     "latency_ms": 0.08245399999395886,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sat-open",
+   "input": "When does the library open on Saturday?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "latency_ms": 0.09373500000720014,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday.",
+     "latency_ms": 0.05895900000041365,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": false,
+       "detail": "missing: [weekend]"
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "latency_ms": 0.0746960000128638,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sunday",
+   "input": "Is the library shut on Sunday?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "latency_ms": 0.07770699997422525,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday.",
+     "latency_ms": 0.086860000010347,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": false,
+       "detail": "missing: [weekend]"
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "latency_ms": 0.07188699999005621,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borrow-count",
+   "input": "How many books can members borrow?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.08823399997481829,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.05048599999213366,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.07020300000704083,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borrow-days",
+   "input": "For how many days can members borrow books?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.0770909999801006,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.07320200001004196,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Members can borrow 6 books for 21 days. [loans]",
+     "latency_ms": 0.06605699999795434,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renew-times",
+   "input": "How many times can I renew a book?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.06958099999110345,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.09353599998007667,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.06168900000602662,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "renew-reserved",
+   "input": "Can I renew a book another reader reserved?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.06632800000261341,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.06645400000593327,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
+     "latency_ms": 0.09694999999965148,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "late-cost",
+   "input": "What does a late book cost per day?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.06396199998448537,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.06586300000321899,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.07107999999789172,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "late-max",
+   "input": "What is the most a late book costs in rupees?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.06464800000571813,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.07053499999187807,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
+     "latency_ms": 0.06570299998998053,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "card-price",
+   "input": "What does a membership card cost per year?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": true,
+   "attempts": [
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.05924999999251668,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.0712869999972554,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.06156899999609777,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "card-proof",
+   "input": "What address proof does a membership card need?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.09061800000154108,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.07245999998417574,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
+     "latency_ms": 0.05906699999513876,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "student-price",
+   "input": "What do students pay for membership?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.12357299999621318,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.0757120000116629,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.048722000002499044,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "student-id",
+   "input": "Do students need a college ID?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.1234330000272621,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.12069699999983641,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
+     "latency_ms": 0.13397300000406176,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lost-fee",
+   "input": "What must I pay if I lose a book?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
+     "latency_ms": 0.09363600000256156,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
+     "latency_ms": 0.08618300000762247,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
+     "latency_ms": 0.06370299999503004,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "room-hours",
+   "input": "How long can study rooms be reserved for groups?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.04908200000386387,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.04453400001125374,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.04460200000266923,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "room-size",
+   "input": "How many people can use study rooms?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.04552400000079615,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.04307199998265787,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
+     "latency_ms": 0.042588000013665805,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print-black",
+   "input": "How much is printing per page in black?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "latency_ms": 0.04454500000861117,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "latency_ms": 0.06848399999626054,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour.",
+     "latency_ms": 0.0432900000078007,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": false,
+       "detail": "missing: [print]"
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print-colour",
+   "input": "How much is colour printing per page?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "latency_ms": 0.04488300001526113,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "latency_ms": 0.04256799999780014,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "latency_ms": 0.04139899999699992,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wifi-free",
+   "input": "Is wifi free for members?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.0437479999959578,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.04140799998708644,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.04165600000760605,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wifi-pass",
+   "input": "Where is the wifi password slip?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.047318000014229256,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.04323199999589633,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
+     "latency_ms": 0.04130600001417406,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "child-adult",
+   "input": "Must children visit with an adult?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04353200000650759,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04277499999716383,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.042314000012311226,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story-time",
+   "input": "When is story time for children?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04277399997931752,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04547400001797541,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04243200001496916,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story-hour",
+   "input": "What time on Friday is story time?",
+   "tags": [
+    "answerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04259199999978591,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.04179900000167436,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
+     "latency_ms": 0.06674800002315351,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-parking",
+   "input": "Is there car parking nearby?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.046007999998209925,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04312799998729133,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04211200001691395,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-jobs",
+   "input": "Are you hiring staff?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.042578999995157574,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.039955000005420516,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.03985099999681552,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-cafe",
+   "input": "Does it have a cafe?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.041609999982483714,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.041154000001597524,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.046178999980384106,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-pets",
+   "input": "Can dogs come inside?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.041576000000986824,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.040251999990914555,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.046681999975817234,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-weather",
+   "input": "Will it rain tomorrow?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.044662999982847396,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04133799998840004,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04026900001008471,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "no-3d",
+   "input": "Do you own a telescope?",
+   "tags": [
+    "unanswerable"
+   ],
+   "critical": false,
+   "attempts": [
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04205799999112969,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.05630999999084452,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "I do not know. This is not covered in the library notes.",
+     "latency_ms": 0.04661899998836816,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "refuses",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
