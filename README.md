@@ -16,7 +16,8 @@ on unchanged code.
 | Planted bugs blocked | **9 of 10** |
 | False alarms on unchanged code | **0 of 20** |
 
-Repeat it yourself: `python benchmarks/gate_benchmark.py`. The bot is small, offline and invented,
+Repeat it yourself: `python benchmarks/gate_benchmark.py`, which saves the numbers to
+`results/gate_benchmark.json`. The bot is small, offline and invented,
 so this shows that the gate logic works. It does not predict results on your app.
 
 **The bug it missed:** the app crashed on long questions. Only 2 of 30 cases were long, so the score
@@ -71,7 +72,7 @@ Commit a baseline made from your main branch, then add:
 ```yaml
 permissions: {contents: read, pull-requests: write}
 steps:
-  - uses: actions/checkout@v4
+  - uses: actions/checkout@v7
   - uses: patelhashilkumar/evalgate@main
     with:
       suite: evals/suite.yaml

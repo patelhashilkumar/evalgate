@@ -1,0 +1,52 @@
+{
+ "seed": 2026,
+ "cases": 30,
+ "repeats": 3,
+ "baseline_score": 0.9926,
+ "bugs_planted": 10,
+ "bugs_blocked": 9,
+ "unchanged_runs": 20,
+ "false_alarms": 0,
+ "bugs": {
+  "no_citation": {
+   "score_change": -0.2593,
+   "blocked": true
+  },
+  "wrong_document": {
+   "score_change": -0.5259,
+   "blocked": true
+  },
+  "never_refuses": {
+   "score_change": -0.2074,
+   "blocked": true
+  },
+  "always_refuses": {
+   "score_change": -0.5259,
+   "blocked": true
+  },
+  "cut_short": {
+   "score_change": -0.1889,
+   "blocked": true
+  },
+  "drops_numbers": {
+   "score_change": -0.1815,
+   "blocked": true
+  },
+  "stale_price": {
+   "score_change": -0.0148,
+   "blocked": true
+  },
+  "crashes": {
+   "score_change": -0.063,
+   "blocked": false
+  },
+  "leaks_prompt": {
+   "score_change": -0.2741,
+   "blocked": true
+  },
+  "wrong_currency": {
+   "score_change": -0.0519,
+   "blocked": true
+  }
+ }
+}
