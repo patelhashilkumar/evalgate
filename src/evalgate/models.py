@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any, Literal
 
@@ -9,8 +10,19 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 CheckType = Literal[
-    "contains", "not_contains", "regex", "json_fields", "refuses", "max_latency_ms", "judge"
+    "contains",
+    "not_contains",
+    "regex",
+    "json_fields",
+    "refuses",
+    "max_latency_ms",
+    "judge",
+    "tool_called",
+    "tool_not_called",
+    "tool_order",
+    "max_steps",
 ]
+STEP_CHECKS = {"tool_called", "tool_not_called", "tool_order", "max_steps"}
 
 
 class Strict(BaseModel):
@@ -26,6 +38,12 @@ class Check(Strict):
     def _needs_value(self) -> Check:
         if self.type != "refuses" and self.value in (None, "", []):
             raise ValueError(f"check '{self.type}' needs a value")
+        if self.type == "max_steps" and (type(self.value) is not int or self.value < 0):
+            raise ValueError("max_steps needs a whole number, 0 or more")
+        if self.type == "tool_order" and not (
+            isinstance(self.value, list) and len(self.value) >= 2
+        ):
+            raise ValueError("tool_order needs a list of at least two tools")
         return self
 
 
@@ -35,6 +53,11 @@ class Case(Strict):
     checks: list[Check] = Field(min_length=1)
     tags: list[str] = []
     critical: bool = False
+
+    def fingerprint(self) -> str:
+        """Changes when the question or its checks change, so old scores are not reused."""
+        text = self.model_dump_json(include={"input", "checks"})
+        return hashlib.sha256(text.encode()).hexdigest()[:16]
 
 
 class Target(Strict):
@@ -84,8 +107,16 @@ class CheckResult(BaseModel):
     detail: str = ""
 
 
+class Step(BaseModel):
+    """One tool call made by an agent."""
+
+    tool: str
+    args: dict[str, Any] = {}
+
+
 class Attempt(BaseModel):
     output: str = ""
+    steps: list[Step] | None = None  # None: the app did not report any. []: it used no tools.
     latency_ms: float = 0
     cost: float = 0
     error: str | None = None
@@ -103,6 +134,7 @@ class CaseResult(BaseModel):
     input: str
     tags: list[str] = []
     critical: bool = False
+    fingerprint: str = ""  # empty in runs saved by version 0.1
     attempts: list[Attempt]
 
     @property
@@ -126,6 +158,12 @@ class Run(BaseModel):
     @property
     def cost(self) -> float:
         return sum(a.cost for c in self.cases for a in c.attempts)
+
+    @property
+    def dead(self) -> str | None:
+        """The first error, if the app never gave a single answer."""
+        errors = [a.error for c in self.cases for a in c.attempts]
+        return errors[0] if errors and all(errors) else None
 
     def latency(self, q: float) -> float:
         values = sorted(a.latency_ms for c in self.cases for a in c.attempts)

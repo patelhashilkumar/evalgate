@@ -26,14 +26,20 @@ def make_suite(**extra):
     return Suite.model_validate(data | extra)
 
 
-def make_run(scores, critical=(), output=""):
+def make_run(scores, critical=(), output="", prints=None):
     def attempt(s):
         return Attempt(output=output, checks=[CheckResult(type="contains", passed=bool(s))])
 
     return Run(
         suite="s",
         cases=[
-            CaseResult(id=str(i), input="", critical=i in critical, attempts=[attempt(s)])
+            CaseResult(
+                id=str(i),
+                input="",
+                critical=i in critical,
+                attempts=[attempt(s)],
+                fingerprint=(prints or {}).get(i, "same"),
+            )
             for i, s in enumerate(scores)
         ],
     )
