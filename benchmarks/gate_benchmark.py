@@ -41,7 +41,7 @@ def main(out: Path = RESULTS) -> None:
     random.seed(SEED)
     suite = Suite.load(ROOT / "examples/library_bot/suite.yaml")
     suite.workers = 1  # one thread, so the seed makes the result repeatable
-    os.environ.pop("LIBRARY_BOT_BUG", None)
+    os.environ["LIBRARY_BOT_BUG"] = ""  # no bug
     base = run_suite(suite)
 
     print(f"baseline score {base.score:.1%}\n\n| Seeded bug | Score change | Blocked |")
@@ -52,7 +52,7 @@ def main(out: Path = RESULTS) -> None:
         result = compare(base, run_suite(suite), suite.gate)
         bugs[bug] = {"score_change": round(result.delta, 4), "blocked": result.failed}
         print(f"| {bug} | {result.delta:+.1%} | {'yes' if result.failed else 'no'} |")
-    os.environ.pop("LIBRARY_BOT_BUG")
+    os.environ["LIBRARY_BOT_BUG"] = ""
 
     alarms = sum(compare(base, run_suite(suite), suite.gate).failed for _ in range(UNCHANGED_RUNS))
     caught = sum(b["blocked"] for b in bugs.values())

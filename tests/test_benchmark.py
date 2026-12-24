@@ -12,6 +12,7 @@ import gate_benchmark  # noqa: E402
 
 def test_benchmark_saves_the_numbers_the_readme_quotes(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)  # must work from any folder
+    monkeypatch.setenv("LIBRARY_BOT_BUG", "")  # restored after the test
     out = tmp_path / "results" / "gate.json"
     gate_benchmark.main(out)
     fresh = json.loads(out.read_text(encoding="utf-8"))
