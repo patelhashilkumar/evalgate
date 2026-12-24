@@ -17,16 +17,31 @@ on unchanged code.
 | --- | --- |
 | Planted bugs blocked | **9 of 10** |
 | False alarms on unchanged code, short test | **0 of 20** |
-| False alarms on unchanged code, long test | **26 of 10,000** (0.26%) |
+| False alarms on unchanged code, long test | **2 of 10,000** |
 
 Repeat it yourself: `python benchmarks/gate_benchmark.py`, which saves the numbers to
 `results/gate_benchmark.json`. The bot is small, offline and invented,
 so this shows that the gate logic works. It does not predict results on your app.
 
 **Why there are two false-alarm rows:** 20 runs are too few to see a rare mistake. This repo's own
-first CI run was blocked although the bot had not changed. The long test
-(`python benchmarks/false_alarms.py`) shows why: 25 of the 26 false alarms came from the one
-`critical` case, which is asked only 3 times and fails if 2 answers are unlucky.
+first CI run was blocked although the bot had not changed. A long test
+(`python benchmarks/false_alarms.py`) found 26 false alarms in 10,000 runs, and 25 of them came from
+the one `critical` case, which was asked only 3 times and failed if 2 answers were unlucky. Now a
+critical case that looks broken is asked 6 more times before it can block.
+
+### Agents: what they do, not only what they say
+
+A second example is an agent that handles invented invoices with tools. I planted 8 bugs. Five of
+them leave the final message perfect.
+
+| Checks used | Planted agent bugs blocked |
+| --- | --- |
+| Text checks only | **3 of 8** |
+| Text and step checks | **8 of 8** |
+
+Repeat it: `python benchmarks/agent_benchmark.py`. I wrote both the bugs and the checks, so this
+shows what step checks can see. It is not a score for real agents.
+[See the report for one of these bugs](https://evalgate.your-people.workers.dev/report.html).
 
 **The bug it missed:** the app crashed on long questions. Only 2 of 30 cases were long, so the score
 fell 6.3% but the evidence was too thin to rule out noise. Marking one of those cases `critical`, or
@@ -80,6 +95,20 @@ An HTTP app receives `{"input": "..."}` and returns `{"output": "..."}`.
 | `max_latency_ms` | arrives in time |
 | `judge` | meets a rule, according to an LLM |
 
+### Check an agent's steps
+
+Return the tool calls too: `{"output": "...", "steps": [{"tool": "export_invoice", "args": {}}]}`.
+If your agent already sends OpenTelemetry traces, return the OTLP JSON as `"trace"` instead, and
+EvalGate reads the `execute_tool` spans.
+
+| Check | Passes when the agent |
+| --- | --- |
+| `tool_called` / `tool_not_called` | used all / none of the tools |
+| `tool_order` | used the tools in this order (other steps may come between) |
+| `max_steps` | used no more than this many tools |
+
+An app that reports no steps fails these checks. It never passes them by accident.
+
 ## Use it in GitHub Actions
 
 Commit a baseline made from your main branch, then add:
@@ -94,15 +123,33 @@ steps:
       baseline: evals/baseline.json
 ```
 
+Every run also saves a full HTML report, with every answer and filters, as a workflow artifact.
+
+### Run in CI without API keys
+
+Record the answers once, commit the folder, and replay them:
+
+```bash
+evalgate run evals/suite.yaml --cache evals/answers --app-version v12
+evalgate run evals/suite.yaml --cache evals/answers --app-version v12 --replay --baseline baseline.json
+```
+
+Replay never calls your app. If the version, question or number of repeats changed, it stops with
+exit code 2 instead of using an old answer. Checks always run again. Change the version label
+whenever the app or its prompt changes.
+
 ## How it decides
 
 1. Each case is asked several times and gets an average score.
 2. Old and new scores are compared case by case, not only as one total.
 3. A bootstrap (resampling the cases 4,000 times) gives a likely range for the true change.
 4. The build fails if the drop is larger than `max_drop` **and** the whole range is below zero.
-5. A broken or deleted `critical` case always fails.
+5. A broken, edited or deleted `critical` case always fails. One that looks broken is asked again
+   first, twice as often as the first time, so that bad luck does not block you.
+6. A case whose question or checks changed since the baseline is listed, not compared.
 
-If the judge itself breaks, EvalGate stops with exit code 2. It never counts that as a bad answer.
+If the judge breaks, or the app cannot start or never answers, EvalGate stops with exit code 2. It
+never counts that as a drop in quality.
 
 ## Can you trust the LLM judge?
 
@@ -119,7 +166,9 @@ The judge uses Gemini's OpenAI-compatible endpoint; set `EVALGATE_JUDGE_URL` for
 
 ## Limits
 
-- `timeout_s` applies to HTTP apps only. A Python function that hangs will hang the run.
+- Python apps run in worker processes, so that a hung one can be stopped. Each worker loads your app
+  separately: if it needs a lot of memory, set `workers: 1`.
+- Programs that your app starts by itself are not stopped with it.
 - `refuses` looks for common English phrases. Use `regex` or `judge` for other languages.
 - A failing check stops a merge only if your GitHub branch rules require it.
 - With few cases, small problems look like noise. Use at least 30, and mark the vital ones critical.

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "benchmarks"))
 
+import agent_benchmark  # noqa: E402
 import gate_benchmark  # noqa: E402
 
 
@@ -29,3 +30,15 @@ def test_false_alarm_rate_is_quoted_honestly():
     claim = f"{data['false_alarms']} of {data['unchanged_runs']:,}"
     for page in ("README.md", "site/index.html"):
         assert claim in (ROOT / page).read_text(encoding="utf-8"), page
+
+
+def test_step_checks_catch_the_bugs_that_text_checks_miss(tmp_path, monkeypatch):
+    monkeypatch.setenv("INVOICE_AGENT_BUG", "")  # restored after the test
+    fresh = agent_benchmark.main(tmp_path / "agent.json", unchanged_runs=0)
+    saved = json.loads((ROOT / "results/agent_benchmark.json").read_text(encoding="utf-8"))
+    for kind, words in (("text_checks_only", "text checks"), ("with_step_checks", "step checks")):
+        assert fresh[kind]["bugs"] == saved[kind]["bugs"], words
+        claim = f"**{saved[kind]['bugs_blocked']} of {saved['bugs_planted']}**"
+        assert claim in (ROOT / "README.md").read_text(encoding="utf-8")
+        plain = f"{saved[kind]['bugs_blocked']} of {saved['bugs_planted']}"
+        assert plain in (ROOT / "site/index.html").read_text(encoding="utf-8")

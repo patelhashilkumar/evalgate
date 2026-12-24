@@ -17,7 +17,10 @@ from evalgate.runner import run_suite
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results/gate_benchmark.json"
-sys.path.insert(0, str(ROOT))  # so the suite can import examples/
+sys.path.insert(0, str(ROOT))
+
+# Called in this process, not in workers, so that the seed controls the bot's randomness.
+from examples.library_bot.app import answer  # noqa: E402
 
 BUGS = [
     "no_citation",
@@ -42,19 +45,22 @@ def main(out: Path = RESULTS) -> None:
     suite = Suite.load(ROOT / "examples/library_bot/suite.yaml")
     suite.workers = 1  # one thread, so the seed makes the result repeatable
     os.environ["LIBRARY_BOT_BUG"] = ""  # no bug
-    base = run_suite(suite)
+    base = run_suite(suite, app=answer)
 
     print(f"baseline score {base.score:.1%}\n\n| Seeded bug | Score change | Blocked |")
     print("| --- | --- | --- |")
     bugs = {}
     for bug in BUGS:
         os.environ["LIBRARY_BOT_BUG"] = bug
-        result = compare(base, run_suite(suite), suite.gate)
+        result = compare(base, run_suite(suite, app=answer), suite.gate)
         bugs[bug] = {"score_change": round(result.delta, 4), "blocked": result.failed}
         print(f"| {bug} | {result.delta:+.1%} | {'yes' if result.failed else 'no'} |")
     os.environ["LIBRARY_BOT_BUG"] = ""
 
-    alarms = sum(compare(base, run_suite(suite), suite.gate).failed for _ in range(UNCHANGED_RUNS))
+    alarms = sum(
+        compare(base, run_suite(suite, app=answer), suite.gate).failed
+        for _ in range(UNCHANGED_RUNS)
+    )
     caught = sum(b["blocked"] for b in bugs.values())
     print(f"\ncaught {caught} of {len(BUGS)} seeded bugs")
     print(f"false alarms in {UNCHANGED_RUNS} unchanged runs: {alarms}")

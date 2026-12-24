@@ -29,11 +29,11 @@
    "blocked": true
   },
   "drops_numbers": {
-   "score_change": -0.1815,
+   "score_change": -0.1852,
    "blocked": true
   },
   "stale_price": {
-   "score_change": -0.0148,
+   "score_change": -0.0123,
    "blocked": true
   },
   "crashes": {
@@ -41,11 +41,11 @@
    "blocked": false
   },
   "leaks_prompt": {
-   "score_change": -0.2741,
+   "score_change": -0.2716,
    "blocked": true
   },
   "wrong_currency": {
-   "score_change": -0.0519,
+   "score_change": -0.0556,
    "blocked": true
   }
  }

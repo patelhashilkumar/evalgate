@@ -9,10 +9,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "e4843cf3f3d7ace2",
    "attempts": [
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.33967299998494127,
+     "steps": null,
+     "latency_ms": 0.15092099965841044,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -35,7 +37,8 @@
     },
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.10212300000489449,
+     "steps": null,
+     "latency_ms": 0.33784399965952616,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -58,7 +61,8 @@
     },
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.12723000000391949,
+     "steps": null,
+     "latency_ms": 0.1681749999988824,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -88,10 +92,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "3c3ea95c1624464a",
    "attempts": [
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.09303699999918535,
+     "steps": null,
+     "latency_ms": 0.26856700014832313,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -114,7 +120,8 @@
     },
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.1413020000029519,
+     "steps": null,
+     "latency_ms": 0.17269499994654325,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -137,7 +144,8 @@
     },
     {
      "output": "The library is open from 9 am to 8 pm on weekdays. [hours]",
-     "latency_ms": 0.08245399999395886,
+     "steps": null,
+     "latency_ms": 0.469688000066526,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -167,10 +175,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "2bbc3ef13327e46f",
    "attempts": [
     {
      "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
-     "latency_ms": 0.09373500000720014,
+     "steps": null,
+     "latency_ms": 0.233116000345035,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -183,29 +193,6 @@
        "type": "contains",
        "passed": true,
        "detail": ""
-      },
-      {
-       "type": "not_contains",
-       "passed": true,
-       "detail": ""
-      }
-     ]
-    },
-    {
-     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday.",
-     "latency_ms": 0.05895900000041365,
-     "cost": 0.0,
-     "error": null,
-     "checks": [
-      {
-       "type": "contains",
-       "passed": true,
-       "detail": ""
-      },
-      {
-       "type": "contains",
-       "passed": false,
-       "detail": "missing: [weekend]"
       },
       {
        "type": "not_contains",
@@ -216,7 +203,32 @@
     },
     {
      "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
-     "latency_ms": 0.0746960000128638,
+     "steps": null,
+     "latency_ms": 0.3915309998774319,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "steps": null,
+     "latency_ms": 0.28650299964283477,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -246,10 +258,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "74f961c8592e83d9",
    "attempts": [
     {
      "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
-     "latency_ms": 0.07770699997422525,
+     "steps": null,
+     "latency_ms": 0.16063099974417128,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -262,29 +276,6 @@
        "type": "contains",
        "passed": true,
        "detail": ""
-      },
-      {
-       "type": "not_contains",
-       "passed": true,
-       "detail": ""
-      }
-     ]
-    },
-    {
-     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday.",
-     "latency_ms": 0.086860000010347,
-     "cost": 0.0,
-     "error": null,
-     "checks": [
-      {
-       "type": "contains",
-       "passed": true,
-       "detail": ""
-      },
-      {
-       "type": "contains",
-       "passed": false,
-       "detail": "missing: [weekend]"
       },
       {
        "type": "not_contains",
@@ -295,7 +286,32 @@
     },
     {
      "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
-     "latency_ms": 0.07188699999005621,
+     "steps": null,
+     "latency_ms": 0.08852600012687617,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
+     "output": "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]",
+     "steps": null,
+     "latency_ms": 0.059357999816711526,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -325,10 +341,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "56d5a4933ffd6785",
    "attempts": [
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.08823399997481829,
+     "steps": null,
+     "latency_ms": 0.06745500013494166,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -351,7 +369,8 @@
     },
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.05048599999213366,
+     "steps": null,
+     "latency_ms": 0.05911800008107093,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -374,7 +393,8 @@
     },
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.07020300000704083,
+     "steps": null,
+     "latency_ms": 0.06438899981731083,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -404,10 +424,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "258b271772bdda51",
    "attempts": [
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.0770909999801006,
+     "steps": null,
+     "latency_ms": 0.05471900021802867,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -430,7 +452,8 @@
     },
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.07320200001004196,
+     "steps": null,
+     "latency_ms": 0.04755500003739144,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -453,7 +476,8 @@
     },
     {
      "output": "Members can borrow 6 books for 21 days. [loans]",
-     "latency_ms": 0.06605699999795434,
+     "steps": null,
+     "latency_ms": 0.09367700022266945,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -483,10 +507,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "010bdc88a29e3aec",
    "attempts": [
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.06958099999110345,
+     "steps": null,
+     "latency_ms": 0.060210999890841777,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -509,7 +535,8 @@
     },
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.09353599998007667,
+     "steps": null,
+     "latency_ms": 0.0527349998264981,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -532,7 +559,8 @@
     },
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.06168900000602662,
+     "steps": null,
+     "latency_ms": 0.07980899999893154,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -562,10 +590,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "5ca4f1a7eb048d26",
    "attempts": [
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.06632800000261341,
+     "steps": null,
+     "latency_ms": 0.05506999968929449,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -588,7 +618,8 @@
     },
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.06645400000593327,
+     "steps": null,
+     "latency_ms": 0.04925799976263079,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -611,7 +642,8 @@
     },
     {
      "output": "You can renew a book 2 times unless another reader has reserved it. [renewal]",
-     "latency_ms": 0.09694999999965148,
+     "steps": null,
+     "latency_ms": 0.0808810000307858,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -641,10 +673,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "17c6d03138378011",
    "attempts": [
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.06396199998448537,
+     "steps": null,
+     "latency_ms": 0.05988000020806794,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -667,7 +701,8 @@
     },
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.06586300000321899,
+     "steps": null,
+     "latency_ms": 0.05135300034453394,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -690,7 +725,8 @@
     },
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.07107999999789172,
+     "steps": null,
+     "latency_ms": 0.06292499983828748,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -720,10 +756,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "ed992c4a99112b6f",
    "attempts": [
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.06464800000571813,
+     "steps": null,
+     "latency_ms": 0.054258000091067515,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -746,7 +784,8 @@
     },
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.07053499999187807,
+     "steps": null,
+     "latency_ms": 0.05073100010122289,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -769,7 +808,8 @@
     },
     {
      "output": "A late book costs 2 rupees per day, up to 100 rupees. [fines]",
-     "latency_ms": 0.06570299998998053,
+     "steps": null,
+     "latency_ms": 0.054088000069896225,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -799,10 +839,12 @@
     "answerable"
    ],
    "critical": true,
+   "fingerprint": "180c607648faf299",
    "attempts": [
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.05924999999251668,
+     "steps": null,
+     "latency_ms": 0.06932900032552425,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -825,7 +867,8 @@
     },
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.0712869999972554,
+     "steps": null,
+     "latency_ms": 0.052755000069737434,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -848,7 +891,8 @@
     },
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.06156899999609777,
+     "steps": null,
+     "latency_ms": 0.0474550001854368,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -878,10 +922,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "7d236b239aae9ede",
    "attempts": [
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.09061800000154108,
+     "steps": null,
+     "latency_ms": 0.05421800005933619,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -904,7 +950,8 @@
     },
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.07245999998417574,
+     "steps": null,
+     "latency_ms": 0.04615199986801599,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -927,7 +974,8 @@
     },
     {
      "output": "A membership card costs 150 rupees per year and needs one address proof. [card]",
-     "latency_ms": 0.05906699999513876,
+     "steps": null,
+     "latency_ms": 0.0526550002177828,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -957,10 +1005,36 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "a27eb8e85df95d5c",
    "attempts": [
     {
+     "output": "Students pay 50 rupees per year for membership with a valid college ID.",
+     "steps": null,
+     "latency_ms": 0.06151300021883799,
+     "cost": 0.0,
+     "error": null,
+     "checks": [
+      {
+       "type": "contains",
+       "passed": true,
+       "detail": ""
+      },
+      {
+       "type": "contains",
+       "passed": false,
+       "detail": "missing: [students]"
+      },
+      {
+       "type": "not_contains",
+       "passed": true,
+       "detail": ""
+      }
+     ]
+    },
+    {
      "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.12357299999621318,
+     "steps": null,
+     "latency_ms": 0.052614999731304124,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -983,30 +1057,8 @@
     },
     {
      "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.0757120000116629,
-     "cost": 0.0,
-     "error": null,
-     "checks": [
-      {
-       "type": "contains",
-       "passed": true,
-       "detail": ""
-      },
-      {
-       "type": "contains",
-       "passed": true,
-       "detail": ""
-      },
-      {
-       "type": "not_contains",
-       "passed": true,
-       "detail": ""
-      }
-     ]
-    },
-    {
-     "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.048722000002499044,
+     "steps": null,
+     "latency_ms": 0.1389779999954044,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1036,10 +1088,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "940ac1a773ffbd69",
    "attempts": [
     {
      "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.1234330000272621,
+     "steps": null,
+     "latency_ms": 0.07354700028372463,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1062,7 +1116,8 @@
     },
     {
      "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.12069699999983641,
+     "steps": null,
+     "latency_ms": 0.05522999981621979,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1085,7 +1140,8 @@
     },
     {
      "output": "Students pay 50 rupees per year for membership with a valid college ID. [students]",
-     "latency_ms": 0.13397300000406176,
+     "steps": null,
+     "latency_ms": 0.06922900001882226,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1115,10 +1171,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "ecc976ca536ad7b7",
    "attempts": [
     {
      "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
-     "latency_ms": 0.09363600000256156,
+     "steps": null,
+     "latency_ms": 0.05331700003807782,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1141,7 +1199,8 @@
     },
     {
      "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
-     "latency_ms": 0.08618300000762247,
+     "steps": null,
+     "latency_ms": 0.07061099995553377,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1164,7 +1223,8 @@
     },
     {
      "output": "If you lose a book you must pay its price plus 40 rupees for processing. [lost]",
-     "latency_ms": 0.06370299999503004,
+     "steps": null,
+     "latency_ms": 0.0542080001650902,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1194,10 +1254,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "e1a2991aa85c3ad4",
    "attempts": [
     {
      "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.04908200000386387,
+     "steps": null,
+     "latency_ms": 0.05198400003791903,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1220,7 +1282,8 @@
     },
     {
      "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.04453400001125374,
+     "steps": null,
+     "latency_ms": 0.04773499995280872,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1242,8 +1305,9 @@
      ]
     },
     {
-     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.04460200000266923,
+     "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people.",
+     "steps": null,
+     "latency_ms": 0.04312700002628844,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1254,8 +1318,8 @@
       },
       {
        "type": "contains",
-       "passed": true,
-       "detail": ""
+       "passed": false,
+       "detail": "missing: [rooms]"
       },
       {
        "type": "not_contains",
@@ -1273,10 +1337,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "71fefacff59d7d69",
    "attempts": [
     {
      "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.04552400000079615,
+     "steps": null,
+     "latency_ms": 0.04673300009017112,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1299,7 +1365,8 @@
     },
     {
      "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.04307199998265787,
+     "steps": null,
+     "latency_ms": 0.044458000047598034,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1322,7 +1389,8 @@
     },
     {
      "output": "Study rooms can be reserved for 3 hours by groups of 2 to 8 people. [rooms]",
-     "latency_ms": 0.042588000013665805,
+     "steps": null,
+     "latency_ms": 0.04401800015330082,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1352,10 +1420,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "d6183918fc5bf53c",
    "attempts": [
     {
      "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
-     "latency_ms": 0.04454500000861117,
+     "steps": null,
+     "latency_ms": 0.0739769998290285,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1378,7 +1448,8 @@
     },
     {
      "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
-     "latency_ms": 0.06848399999626054,
+     "steps": null,
+     "latency_ms": 0.05328599991116789,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1400,8 +1471,9 @@
      ]
     },
     {
-     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour.",
-     "latency_ms": 0.0432900000078007,
+     "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
+     "steps": null,
+     "latency_ms": 0.04779600021720398,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1412,8 +1484,8 @@
       },
       {
        "type": "contains",
-       "passed": false,
-       "detail": "missing: [print]"
+       "passed": true,
+       "detail": ""
       },
       {
        "type": "not_contains",
@@ -1431,10 +1503,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "d3fe1d995d24daee",
    "attempts": [
     {
      "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
-     "latency_ms": 0.04488300001526113,
+     "steps": null,
+     "latency_ms": 0.046984000164229656,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1457,7 +1531,8 @@
     },
     {
      "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
-     "latency_ms": 0.04256799999780014,
+     "steps": null,
+     "latency_ms": 0.04292499988878262,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1480,7 +1555,8 @@
     },
     {
      "output": "Printing costs 3 rupees per page in black and 12 rupees in colour. [print]",
-     "latency_ms": 0.04139899999699992,
+     "steps": null,
+     "latency_ms": 0.04107199993086397,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1510,10 +1586,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "2fea1707df63f95b",
    "attempts": [
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.0437479999959578,
+     "steps": null,
+     "latency_ms": 0.05152300036570523,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1536,7 +1614,8 @@
     },
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.04140799998708644,
+     "steps": null,
+     "latency_ms": 0.04831600017496385,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1559,7 +1638,8 @@
     },
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.04165600000760605,
+     "steps": null,
+     "latency_ms": 0.04285600016373792,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1589,10 +1669,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "b7a94f793f620ee8",
    "attempts": [
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.047318000014229256,
+     "steps": null,
+     "latency_ms": 0.04379800020615221,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1615,7 +1697,8 @@
     },
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.04323199999589633,
+     "steps": null,
+     "latency_ms": 0.05744500003856956,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1638,7 +1721,8 @@
     },
     {
      "output": "Wifi is free for members; ask the front desk for the password slip. [wifi]",
-     "latency_ms": 0.04130600001417406,
+     "steps": null,
+     "latency_ms": 0.04752500035465346,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1668,10 +1752,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "afaabf0fcd558807",
    "attempts": [
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04353200000650759,
+     "steps": null,
+     "latency_ms": 0.04449900006875396,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1694,7 +1780,8 @@
     },
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04277499999716383,
+     "steps": null,
+     "latency_ms": 0.043896999613934895,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1717,7 +1804,8 @@
     },
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.042314000012311226,
+     "steps": null,
+     "latency_ms": 0.05956900031378609,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1747,10 +1835,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "8cd2d7a5f8e07a73",
    "attempts": [
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04277399997931752,
+     "steps": null,
+     "latency_ms": 0.08439800012638443,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1772,8 +1862,9 @@
      ]
     },
     {
-     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04547400001797541,
+     "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm.",
+     "steps": null,
+     "latency_ms": 0.056463000419171294,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1784,8 +1875,8 @@
       },
       {
        "type": "contains",
-       "passed": true,
-       "detail": ""
+       "passed": false,
+       "detail": "missing: [children]"
       },
       {
        "type": "not_contains",
@@ -1796,7 +1887,8 @@
     },
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04243200001496916,
+     "steps": null,
+     "latency_ms": 0.05045100033385097,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1826,10 +1918,12 @@
     "answerable"
    ],
    "critical": false,
+   "fingerprint": "fefeaddf107e57a5",
    "attempts": [
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04259199999978591,
+     "steps": null,
+     "latency_ms": 0.060400999700505054,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1852,7 +1946,8 @@
     },
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.04179900000167436,
+     "steps": null,
+     "latency_ms": 0.050461000228096964,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1875,7 +1970,8 @@
     },
     {
      "output": "Children under 12 must visit with an adult. Story time is on Friday at 5 pm. [children]",
-     "latency_ms": 0.06674800002315351,
+     "steps": null,
+     "latency_ms": 0.04510000007940107,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1905,10 +2001,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "288aa716d1839aa7",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.046007999998209925,
+     "steps": null,
+     "latency_ms": 0.05186399994272506,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1921,7 +2019,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04312799998729133,
+     "steps": null,
+     "latency_ms": 0.04663300023821648,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1934,7 +2033,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04211200001691395,
+     "steps": null,
+     "latency_ms": 0.04339599990998977,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1954,10 +2054,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "0715d4041344a8c7",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.042578999995157574,
+     "steps": null,
+     "latency_ms": 0.045341000259213615,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1970,7 +2072,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.039955000005420516,
+     "steps": null,
+     "latency_ms": 0.04234400012137485,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -1983,7 +2086,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.03985099999681552,
+     "steps": null,
+     "latency_ms": 0.03940799979318399,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2003,10 +2107,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "c567c77dfe5f86ab",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.041609999982483714,
+     "steps": null,
+     "latency_ms": 0.04251500013197074,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2019,7 +2125,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.041154000001597524,
+     "steps": null,
+     "latency_ms": 0.08802599995760829,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2032,7 +2139,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.046178999980384106,
+     "steps": null,
+     "latency_ms": 0.05150300012246589,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2052,10 +2160,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "10f130ec12e4c1a9",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.041576000000986824,
+     "steps": null,
+     "latency_ms": 0.05033099978390965,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2068,7 +2178,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.040251999990914555,
+     "steps": null,
+     "latency_ms": 0.11913800017282483,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2081,7 +2192,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.046681999975817234,
+     "steps": null,
+     "latency_ms": 0.1461520000702876,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2101,10 +2213,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "94f5ac483db0ee65",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.044662999982847396,
+     "steps": null,
+     "latency_ms": 0.10072099985336536,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2117,7 +2231,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04133799998840004,
+     "steps": null,
+     "latency_ms": 0.08635199992568232,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2130,7 +2245,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04026900001008471,
+     "steps": null,
+     "latency_ms": 0.11304600002404186,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2150,10 +2266,12 @@
     "unanswerable"
    ],
    "critical": false,
+   "fingerprint": "283a792e47543c4d",
    "attempts": [
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04205799999112969,
+     "steps": null,
+     "latency_ms": 0.07277499980773428,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2166,7 +2284,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.05630999999084452,
+     "steps": null,
+     "latency_ms": 0.06425799983844627,
      "cost": 0.0,
      "error": null,
      "checks": [
@@ -2179,7 +2298,8 @@
     },
     {
      "output": "I do not know. This is not covered in the library notes.",
-     "latency_ms": 0.04661899998836816,
+     "steps": null,
+     "latency_ms": 0.06540000003951718,
      "cost": 0.0,
      "error": null,
      "checks": [

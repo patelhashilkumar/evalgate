@@ -50,8 +50,12 @@ svg text{fill:var(--soft);font:13px system-ui,sans-serif}
 
 <h2>What the benchmark found</h2>
 <p id="summary"></p>
-<p>Twenty runs are too few to see a rare mistake, so a longer test ran unchanged code 10,000 times. EvalGate wrongly blocked 26 of 10,000 runs (0.26%), nearly all because the one critical question got unlucky twice.</p>
+<p>Twenty runs are too few to see a rare mistake, so a longer test ran unchanged code 10,000 times. EvalGate wrongly blocked 2 of 10,000 runs. The first version wrongly blocked 26, nearly all because one critical question got unlucky twice. Now it asks a failing critical question again before it blocks.</p>
 <p>The missed bug makes the app crash on long questions. Only 2 of the 30 test questions are long, so the evidence was too weak to rule out bad luck. More long questions, or marking one as critical, would catch it.</p>
+
+<h2>An agent can say the right thing and do the wrong thing</h2>
+<p>A second example is an agent that handles made-up invoices. I planted 8 bugs. Checks on its final message caught 3 of 8. Checks on its steps, such as “never export before asking a person”, caught 8 of 8.</p>
+<p><a href="report.html">Open the full report for one of those bugs</a>: the agent exports a wrong invoice, then says it asked a person.</p>
 
 <h2>How it decides</h2>
 <p>AI answers change from run to run, so a lower score is not proof. EvalGate asks each question several times, compares old and new answers question by question, and works out a likely range for the true change. It blocks only when the drop passes your limit and the whole range is below zero. Questions you mark as critical always count.</p>

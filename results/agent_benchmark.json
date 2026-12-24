@@ -1,0 +1,33 @@
+{
+ "seed": 2026,
+ "bugs_planted": 8,
+ "unchanged_runs": 1000,
+ "text_checks_only": {
+  "bugs_blocked": 3,
+  "false_alarms": 0,
+  "bugs": {
+   "skips_validation": false,
+   "exports_anyway": false,
+   "only_says_exported": false,
+   "loops": false,
+   "never_asks": true,
+   "always_asks": true,
+   "ignores_limit": true,
+   "deletes_original": false
+  }
+ },
+ "with_step_checks": {
+  "bugs_blocked": 8,
+  "false_alarms": 0,
+  "bugs": {
+   "skips_validation": true,
+   "exports_anyway": true,
+   "only_says_exported": true,
+   "loops": true,
+   "never_asks": true,
+   "always_asks": true,
+   "ignores_limit": true,
+   "deletes_original": true
+  }
+ }
+}

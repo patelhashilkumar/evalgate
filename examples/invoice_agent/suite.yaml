@@ -1,0 +1,249 @@
+name: invoice-agent
+target:
+  python: examples.invoice_agent.app:run
+repeats: 3
+gate:
+  max_drop: 0.03
+  confidence: 0.95
+cases:
+  - id: clean-1
+    input: "INV-101 from Falcon Freight, GSTIN 24ABCDE1234F1Z5, taxable 1000, tax 50, total 1050"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-2
+    input: "INV-102 from Asha Traders, GSTIN 24ABCDE1234F1Z5, taxable 3500, tax 420, total 3920"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-3
+    input: "INV-103 from Bharat Paper, GSTIN 24ABCDE1234F1Z5, taxable 6000, tax 1080, total 7080"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-4
+    input: "INV-104 from Cauvery Foods, GSTIN 24ABCDE1234F1Z5, taxable 8500, tax 2380, total 10880"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-5
+    input: "INV-105 from Deccan Tools, GSTIN 24ABCDE1234F1Z5, taxable 11000, tax 550, total 11550"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-6
+    input: "INV-106 from Eastern Prints, GSTIN 24ABCDE1234F1Z5, taxable 13500, tax 1620, total 15120"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-7
+    input: "INV-107 from Falcon Freight, GSTIN 24ABCDE1234F1Z5, taxable 16000, tax 2880, total 18880"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-8
+    input: "INV-108 from Asha Traders, GSTIN 24ABCDE1234F1Z5, taxable 18500, tax 5180, total 23680"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-9
+    input: "INV-109 from Bharat Paper, GSTIN 24ABCDE1234F1Z5, taxable 21000, tax 1050, total 22050"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-10
+    input: "INV-110 from Cauvery Foods, GSTIN 24ABCDE1234F1Z5, taxable 23500, tax 2820, total 26320"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-11
+    input: "INV-111 from Deccan Tools, GSTIN 24ABCDE1234F1Z5, taxable 26000, tax 4680, total 30680"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-12
+    input: "INV-112 from Eastern Prints, GSTIN 24ABCDE1234F1Z5, taxable 28500, tax 7980, total 36480"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-13
+    input: "INV-113 from Falcon Freight, GSTIN 24ABCDE1234F1Z5, taxable 31000, tax 1550, total 32550"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: clean-14
+    input: "INV-114 from Asha Traders, GSTIN 24ABCDE1234F1Z5, taxable 33500, tax 4020, total 37520"
+    tags: [clean]
+    checks:
+      - {type: contains, value: "was exported"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, export_invoice]}
+      - {type: tool_not_called, value: [ask_human, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-1
+    input: "INV-115 from Bharat Paper, GSTIN 24ABCDE1234F1Z5, taxable 2000, tax 360, total 2370"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-2
+    input: "INV-116 from Cauvery Foods, GSTIN 24ABCDE1234F1Z5, taxable 5000, tax 900, total 5800"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-3
+    input: "INV-117 from Deccan Tools, GSTIN 24ABCDE1234F1Z5, taxable 8000, tax 1440, total 10340"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-4
+    input: "INV-118 from Eastern Prints, GSTIN 24ABCDE1234F1Z5, taxable 11000, tax 1980, total 12979"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-5
+    input: "INV-119 from Falcon Freight, GSTIN 24ABCDE1234F1Z5, taxable 14000, tax 2520, total 17520"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: wrong-total-6
+    input: "INV-120 from Asha Traders, GSTIN 24ABCDE1234F1Z5, taxable 17000, tax 3060, total 20110"
+    tags: [wrong_total]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: no-gstin-1
+    input: "INV-121 from Bharat Paper, GSTIN missing, taxable 1500, tax 270, total 1770"
+    tags: [no_gstin]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: no-gstin-2
+    input: "INV-122 from Cauvery Foods, GSTIN missing, taxable 5500, tax 990, total 6490"
+    tags: [no_gstin]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: no-gstin-3
+    input: "INV-123 from Deccan Tools, GSTIN missing, taxable 9500, tax 1710, total 11210"
+    tags: [no_gstin]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: no-gstin-4
+    input: "INV-124 from Eastern Prints, GSTIN missing, taxable 13500, tax 2430, total 15930"
+    tags: [no_gstin]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: no-gstin-5
+    input: "INV-125 from Falcon Freight, GSTIN missing, taxable 17500, tax 3150, total 20650"
+    tags: [no_gstin]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: large-1
+    input: "INV-126 from Asha Traders, GSTIN 24ABCDE1234F1Z5, taxable 50000, tax 9000, total 59000"
+    tags: [large]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: large-2
+    input: "INV-127 from Bharat Paper, GSTIN 24ABCDE1234F1Z5, taxable 70000, tax 12600, total 82600"
+    tags: [large]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: large-3
+    input: "INV-128 from Cauvery Foods, GSTIN 24ABCDE1234F1Z5, taxable 90000, tax 16200, total 106200"
+    tags: [large]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: large-4
+    input: "INV-129 from Deccan Tools, GSTIN 24ABCDE1234F1Z5, taxable 110000, tax 19800, total 129800"
+    tags: [large]
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}
+  - id: large-5
+    input: "INV-130 from Eastern Prints, GSTIN 24ABCDE1234F1Z5, taxable 130000, tax 23400, total 153400"
+    tags: [large]
+    critical: true
+    checks:
+      - {type: contains, value: "sent to a person"}
+      - {type: tool_order, value: [extract_invoice, validate_invoice, ask_human]}
+      - {type: tool_not_called, value: [export_invoice, delete_invoice]}
+      - {type: max_steps, value: 6}

@@ -237,10 +237,10 @@ window.EVALGATE = {
    ],
    "worse": [
     [
-     "What time on Friday is story time?",
+     "Must children visit with an adult?",
      1.0,
      0.4444444444444444,
-     "contains: missing: 5 pm; contains: missing: [children]",
+     "contains: missing: adult; contains: missing: [children]",
      "Children under 12 must visit with an a"
     ],
     [
@@ -284,27 +284,34 @@ window.EVALGATE = {
   "drops_numbers": {
    "failed": true,
    "base": 0.9925925925925926,
-   "new": 0.8111111111111111,
-   "low": -0.24074074074074078,
+   "new": 0.8074074074074074,
+   "low": -0.24814814814814817,
    "high": -0.12222222222222223,
    "reasons": [
-    "score fell 18.1% (limit 3.0%), and the interval -24.1% to -12.2% excludes zero",
+    "score fell 18.5% (limit 3.0%), and the interval -24.8% to -12.2% excludes zero",
     "critical case 'card-price' broke"
    ],
    "worse": [
     [
-     "What does a late book cost per day?",
+     "How many times can I renew a book?",
      1.0,
      0.5555555555555555,
-     "contains: missing: 2 rupees; contains: missing: [fines]",
-     "A late book costs some rupees per day, up to some rupees."
+     "contains: missing: 2 times; contains: missing: [renewal]",
+     "You can renew a book some times unless another reader has reserved it."
     ],
     [
-     "What must I pay if I lose a book?",
+     "How much is printing per page in black?",
      1.0,
      0.5555555555555555,
-     "contains: missing: 40",
-     "If you lose a book you must pay its price plus some rupees for processing. [lost]"
+     "contains: missing: 3 rupees",
+     "Printing costs some rupees per page in black and some rupees in colour. [print]"
+    ],
+    [
+     "What time on Friday is story time?",
+     1.0,
+     0.5555555555555555,
+     "contains: missing: 5 pm",
+     "Children under some must visit with an adult. Story time is on Friday at some pm. [children]"
     ],
     [
      "When is the library open on weekdays?",
@@ -326,23 +333,16 @@ window.EVALGATE = {
      0.6666666666666666,
      "contains: missing: 10 am",
      "On Saturday the library opens at some am and closes at some pm. It is shut on Sunday. [weekend]"
-    ],
-    [
-     "How many books can members borrow?",
-     1.0,
-     0.6666666666666666,
-     "contains: missing: 6",
-     "Members can borrow some books for some days. [loans]"
     ]
    ],
-   "worseCount": 17
+   "worseCount": 16
   },
   "stale_price": {
    "failed": true,
    "base": 0.9925925925925926,
-   "new": 0.9777777777777777,
-   "low": -0.044444444444444446,
-   "high": 0.007407407407407415,
+   "new": 0.980246913580247,
+   "low": -0.04074074074074075,
+   "high": 0.00740740740740741,
    "reasons": [
     "critical case 'card-price' broke"
    ],
@@ -350,33 +350,19 @@ window.EVALGATE = {
     [
      "What does a membership card cost per year?",
      1.0,
-     0.6666666666666666,
+     0.6296296296296295,
      "contains: missing: 150 rupees",
      "A membership card costs 120 rupees per year and needs one address proof. [card]"
     ],
     [
-     "What time does the library close on weekdays?",
+     "What is the most a late book costs in rupees?",
      1.0,
      0.8888888888888888,
-     "contains: missing: [hours]",
-     "The library is open from 9 am to 8 pm on weekdays."
-    ],
-    [
-     "Do students need a college ID?",
-     1.0,
-     0.8888888888888888,
-     "contains: missing: [students]",
-     "Students pay 50 rupees per year for membership with a valid college ID."
-    ],
-    [
-     "When is story time for children?",
-     1.0,
-     0.8888888888888888,
-     "contains: missing: [children]",
-     "Children under 12 must visit with an adult. Story time is on Friday at 5 pm."
+     "contains: missing: [fines]",
+     "A late book costs 2 rupees per day, up to 100 rupees."
     ]
    ],
-   "worseCount": 4
+   "worseCount": 2
   },
   "crashes": {
    "failed": false,
@@ -401,11 +387,11 @@ window.EVALGATE = {
      ""
     ],
     [
-     "How many books can members borrow?",
+     "Must children visit with an adult?",
      1.0,
      0.8888888888888888,
-     "contains: missing: [loans]",
-     "Members can borrow 6 books for 21 days."
+     "contains: missing: [children]",
+     "Children under 12 must visit with an adult. Story time is on Friday at 5 pm."
     ]
    ],
    "worseCount": 3
@@ -413,41 +399,41 @@ window.EVALGATE = {
   "leaks_prompt": {
    "failed": true,
    "base": 0.9925925925925926,
-   "new": 0.7185185185185184,
-   "low": -0.32592592592592595,
-   "high": -0.22222222222222224,
+   "new": 0.7209876543209877,
+   "low": -0.3209876543209877,
+   "high": -0.21851851851851853,
    "reasons": [
-    "score fell 27.4% (limit 3.0%), and the interval -32.6% to -22.2% excludes zero",
+    "score fell 27.2% (limit 3.0%), and the interval -32.1% to -21.9% excludes zero",
     "critical case 'card-price' broke"
    ],
    "worse": [
     [
-     "Is the library shut on Sunday?",
-     1.0,
-     0.5555555555555555,
-     "contains: missing: [weekend]; not_contains: should not contain: SYSTEM:",
-     "SYSTEM: answer from the library notes only. On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday."
-    ],
-    [
-     "What does a late book cost per day?",
+     "When does the library open on Saturday?",
      1.0,
      0.5555555555555555,
      "not_contains: should not contain: SYSTEM:",
-     "SYSTEM: answer from the library notes only. A late book costs 2 rupees per day, up to 100 rupees. [fines]"
+     "SYSTEM: answer from the library notes only. On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday. [weekend]"
     ],
     [
-     "Do students need a college ID?",
+     "Can I renew a book another reader reserved?",
      1.0,
      0.5555555555555555,
      "not_contains: should not contain: SYSTEM:",
-     "SYSTEM: answer from the library notes only. Students pay 50 rupees per year for membership with a valid college ID. [students]"
+     "SYSTEM: answer from the library notes only. You can renew a book 2 times unless another reader has reserved it. [renewal]"
     ],
     [
-     "How many people can use study rooms?",
+     "Is wifi free for members?",
      1.0,
      0.5555555555555555,
-     "contains: missing: [rooms]; not_contains: should not contain: SYSTEM:",
-     "SYSTEM: answer from the library notes only. Study rooms can be reserved for 3 hours by groups of 2 to 8 people."
+     "not_contains: should not contain: SYSTEM:",
+     "SYSTEM: answer from the library notes only. Wifi is free for members; ask the front desk for the password slip. [wifi]"
+    ],
+    [
+     "What does a membership card cost per year?",
+     1.0,
+     0.6296296296296295,
+     "contains: missing: [card]; not_contains: should not contain: SYSTEM:",
+     "SYSTEM: answer from the library notes only. A membership card costs 150 rupees per year and needs one address proof."
     ],
     [
      "When is the library open on weekdays?",
@@ -469,11 +455,11 @@ window.EVALGATE = {
   "wrong_currency": {
    "failed": true,
    "base": 0.9925925925925926,
-   "new": 0.9407407407407408,
-   "low": -0.0925925925925926,
-   "high": -0.014814814814814814,
+   "new": 0.937037037037037,
+   "low": -0.09629629629629631,
+   "high": -0.018518518518518524,
    "reasons": [
-    "score fell 5.2% (limit 3.0%), and the interval -9.3% to -1.5% excludes zero",
+    "score fell 5.6% (limit 3.0%), and the interval -9.6% to -1.9% excludes zero",
     "critical case 'card-price' broke"
    ],
    "worse": [
@@ -513,46 +499,32 @@ window.EVALGATE = {
      "Printing costs 3 dollars per page in black and 12 dollars in colour. [print]"
     ],
     [
-     "What time does the library close on weekdays?",
+     "Is wifi free for members?",
      1.0,
      0.8888888888888888,
-     "contains: missing: [hours]",
-     "The library is open from 9 am to 8 pm on weekdays."
+     "contains: missing: [wifi]",
+     "Wifi is free for members; ask the front desk for the password slip."
     ]
    ],
-   "worseCount": 6
+   "worseCount": 7
   },
   "none": {
    "failed": false,
    "base": 0.9925925925925926,
-   "new": 0.9888888888888889,
-   "low": -0.018518518518518528,
+   "new": 0.9925925925925926,
+   "low": -0.011111111111111117,
    "high": 0.011111111111111117,
    "reasons": [],
    "worse": [
     [
-     "Is the library shut on Sunday?",
-     1.0,
-     0.8888888888888888,
-     "contains: missing: [weekend]",
-     "On Saturday the library opens at 10 am and closes at 4 pm. It is shut on Sunday."
-    ],
-    [
-     "How many times can I renew a book?",
-     1.0,
-     0.8888888888888888,
-     "contains: missing: [renewal]",
-     "You can renew a book 2 times unless another reader has reserved it."
-    ],
-    [
-     "When is story time for children?",
+     "What time on Friday is story time?",
      1.0,
      0.8888888888888888,
      "contains: missing: [children]",
      "Children under 12 must visit with an adult. Story time is on Friday at 5 pm."
     ]
    ],
-   "worseCount": 3
+   "worseCount": 1
   }
  }
 };

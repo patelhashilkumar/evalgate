@@ -18,7 +18,9 @@ from evalgate.runner import run_suite
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results/false_alarms.json"
-sys.path.insert(0, str(ROOT))  # so the suite can import examples/
+sys.path.insert(0, str(ROOT))
+
+from examples.library_bot.app import answer  # noqa: E402
 
 SEED = 2026
 
@@ -30,9 +32,9 @@ def main(out: Path = RESULTS, baselines: int = 100, runs_each: int = 100) -> dic
     os.environ["LIBRARY_BOT_BUG"] = ""  # no bug
     total = from_score = from_critical = 0
     for _ in range(baselines):
-        base = run_suite(suite)
+        base = run_suite(suite, app=answer)
         for _ in range(runs_each):
-            result = compare(base, run_suite(suite), suite.gate)
+            result = compare(base, run_suite(suite, app=answer), suite.gate)
             total += result.failed
             from_score += any(r.startswith("score") for r in result.reasons)
             from_critical += any(r.startswith("critical") for r in result.reasons)
